@@ -51,7 +51,7 @@ PROMPT;
 
         $result = json_decode($response->choices[0]->message->content, true);
 
-        if (!is_array($result)) {
+        if (! is_array($result)) {
             return ['category' => 'other', 'urgency' => 'normal', 'reason' => 'Failed to parse AI response'];
         }
 

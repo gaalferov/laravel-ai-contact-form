@@ -7,10 +7,10 @@ use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Mailtrap\EmailHeader\CategoryHeader;
+use Symfony\Component\Mime\Email;
 
 class ContactNotification extends Mailable
 {
-
     public function __construct(
         public string $senderName,
         public string $senderEmail,
@@ -19,11 +19,7 @@ class ContactNotification extends Mailable
         public string $category,
         public string $urgency,
         public string $reason,
-    ) {
-        $this->withSymfonyMessage(function ($message) {
-            $message->getHeaders()->add(new CategoryHeader($this->category));
-        });
-    }
+    ) {}
 
     public function envelope(): Envelope
     {
@@ -32,9 +28,8 @@ class ContactNotification extends Mailable
         return new Envelope(
             replyTo: [new Address($this->senderEmail, $this->senderName)],
             subject: "{$urgencyPrefix}[{$this->category}] Contact form: {$this->messageSubject}",
-            metadata: [
-                'category' => $this->category,
-                'urgency' => $this->urgency,
+            using: [
+                fn (Email $message) => $message->getHeaders()->add(new CategoryHeader($this->category)),
             ],
         );
     }

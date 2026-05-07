@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact Us</title>
-    <!-- Tailwind Play CDN — for production, use a build step: https://tailwindcss.com/docs/installation -->
+    <!-- Tailwind Play CDN - for production, use a build step: https://tailwindcss.com/docs/installation -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">

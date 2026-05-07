@@ -24,7 +24,7 @@ return [
     'routing' => [
         'sales' => env('ROUTE_SALES_EMAIL', 'sales@yourdomain.com'),
         'support' => env('ROUTE_SUPPORT_EMAIL', 'support@yourdomain.com'),
-        'partnership' => env('ROUTE_PARTNERSHIPS_EMAIL', 'partnerships@yourdomain.com'),
+        'partnership' => env('ROUTE_PARTNERSHIP_EMAIL', 'partnerships@yourdomain.com'),
         'other' => env('ROUTE_DEFAULT_EMAIL', 'info@yourdomain.com'),
     ],
 ];
