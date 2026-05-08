@@ -1,27 +1,11 @@
 <?php
 
 return [
-    'default' => env('MAIL_MAILER', 'mailtrap'),
+    'default' => env('MAIL_MAILER', 'mailtrap-sdk'),
 
     'mailers' => [
-        'mailtrap' => [
-            'transport' => 'mailtrap',
-        ],
-
-        'smtp' => [
-            'transport' => 'smtp',
-            'url' => env('MAIL_URL'),
-            'host' => env('MAIL_HOST', '127.0.0.1'),
-            'port' => env('MAIL_PORT', 2525),
-            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME'),
-            'password' => env('MAIL_PASSWORD'),
-            'timeout' => null,
-        ],
-
-        'log' => [
-            'transport' => 'log',
-            'channel' => env('MAIL_LOG_CHANNEL'),
+        'mailtrap-sdk' => [
+            'transport' => 'mailtrap-sdk',
         ],
     ],
 
